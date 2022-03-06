@@ -1,4 +1,4 @@
-                                                               **  1. Introduction**
+                                                             **  1. Introduction**
 
 **1.1	Purpose:**
 
@@ -51,7 +51,7 @@ An e-commerce website is a virtual store where people may come in, choose their 
 
 No one can buy products during site crash or maintenance time. Another significant risk while developing an e-commerce site is the protection of our intellectual property. IP is a legal term and mostly includes our logos, taglines, content, and other copyright-related stuff. Any violation of these can cost us massive amounts of money.
 
-                                                                      **2. Overall Description**
+                                                              **2. Overall Description**
 
 The project is to develop a custom website where products can be sold online. This project should be user-friendly, quick to learn, and reliable software. It should run on both UNIX and Windows-based platforms.
 
@@ -91,7 +91,7 @@ The assumptions are:-
 
 •	User must have their correct usernames and passwords to enter into their online accounts and do actions.
 
-                                                                      **3. Requirements**
+                                                              **3. Requirements**
 
 **3.1	Functional Requirements:**
 
