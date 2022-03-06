@@ -6,7 +6,7 @@ This is a proposal for the development of an e-commerce website where users can 
 
 **1.2	Intended Audience:**
 
-•	Customer
+•	Visitor
 
 •	Admin
 
