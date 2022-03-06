@@ -1,8 +1,8 @@
-                                                                      **  1. Introduction**
+                                                               **  1. Introduction**
 
 **1.1	Purpose:**
 
-This is a proposal for the development of an e-commerce website where users can buy their daily necessary products. Products are arranged category-wise. So, users can see their product’s pictures and buy products having their own profile by being registered. They can add favorite products to their wish list. This document contains high requirements, product vision and user stories, phase wise development outline, and expectations.
+This is a proposal for the development of an e-commerce website where users can buy their daily necessary products. Products are arranged category-wise. So, users can see their product’s pictures and buy products having their own profile by being registered. They can add favorite products to their wish list. This document contains high requirements, product vision and user stories, phase-wise development outline, and expectations.
 
 **1.2	Intended Audience:**
 
