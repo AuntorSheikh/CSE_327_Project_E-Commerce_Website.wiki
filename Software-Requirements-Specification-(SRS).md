@@ -98,16 +98,16 @@ The assumptions are:-
 **User Story:**
 
 1.	As a user, I need to authenticate myself so that I can see my account details, buy items and check past orders.
-2.	As a user, I want to update my profile, So that I update my profile.
+2.	As a user, I want to update my profile, So that I update my profile at any time.
 3.	As a user, I want to see product pictures so that I can confirm the product which I want. 
 4.	As a user, I want to search for products by name, category. So that I am likely to find what I am looking for.
 5.	As a user, I want to delete my cart so that I can delete the product which I don’t want. 
-6.	As a user, I want to add my favorite products and delete the wish list so that I can purchase for them later and can delete after purchasing the 
-        product or if do not want the product. 
-7.	As a user, I want to see the number of wish lists and cart lists. 
+6.	As a user, I want to add my favorite products and delete the wish list so that I can purchase for them later and can delete them after purchasing 
+        the product or if do not want the product. 
+7.	As a user, I want to see the number of wish lists and cart lists so that I will change it any time. 
 8.	As a user about to make a purchase online, I need to be able to submit my credit card details or others gateway and get authorization so that I 
         can complete my checkout. 
-9.	As a user, I want to communicate with the administrator for any query so that it will help me.
+9.	As a user, I want to communicate with the administrator for any query that needs to build a live chatbot system.
 10.	As a user, I want to see the total amount before purchasing so that I can confirm. 
 11.	As a user, I want to rate the product so that others will know.
 
