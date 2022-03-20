@@ -151,7 +151,7 @@ Adhere to basic accessibility principles when writing HTML.
 Use h1 - h6 to identify headings
 Use structural elements to group links.
 Provide definitions for abbreviations by using the abbr and acronym elements.
-Use language attributes on HTML element to identify the default language of a document .
+Use language attributes on the HTML element to identify the default language of a document.
 
 ## Tables
 
@@ -162,12 +162,145 @@ Use the summary attribute of the table element to give an overview of data table
 
 ## Forms
 Provide submit buttons.
-Use alt attributes on images used as submit buttons .
+Use alt attributes on images used as submit buttons.
 Use label elements to associate text labels with form controls.
 Use the title attribute to identify form controls when the label element cannot be used.
 Indicate required form controls.
 
 ## Images
-Use alt attributes on img elements .
+Use alt attributes on img elements.
 Use null alt text and no title attribute on img elements for images that Assistive Technology should ignore.
 
+
+
+# JavaScript Coding Standards
+
+## JavaScript Files
+JavaScript programs should be stored in and delivered as .js files.
+
+JavaScript code should not be embedded in HTML files unless the code is specific to a single session. Code in HTML adds significantly to page weight with no opportunity for mitigation by caching and compression.
+`<script src=filename.js>`
+
+## Indentation
+The unit of indentation is four spaces. Use of tabs should be avoided because (as of this writing in the 21st Century) there still is not a standard for the placement of tab stops. The use of spaces can produce a larger file size, but the size is not significant over local networks, and the difference is eliminated by modification.
+
+## Line Length
+Avoid lines longer than 80 characters. When a statement will not fit on a single line, it may be necessary to break it. Place the break after an operator, ideally after a comma. A break after an operator decreases the likelihood that a copy-paste error will be masked by semicolon insertion. The next line should be indented 8 spaces.
+
+## Comments
+The comments should be well-written and clear, just like the code they are annotating. An occasional nugget of humor might be appreciated. Frustrations and resentments will not.
+
+Example:
+`i = 0; // Set i to zero.`
+
+## Variable Declarations
+All variables should be declared before used. JavaScript does not require this, but doing so makes the program easier to read and makes it easier to detect undeclared variables that may become implied globals. Implied global variables should never be used.
+
+The var statements should be the first statements in the function body.
+
+It is preferred that each variable be given its own line and comment. They should be listed in alphabetical order.
+````
+var currentEntry, // currently selected table entry
+    level = 0,    // indentation level
+    size;         // size of table
+````
+
+## Function Declarations
+
+All functions should be declared before they are used. Inner functions should follow the var statement. This helps make it clear what variables are included in its scope.
+
+There should be no space between the name of a function and the ( (left parenthesis) of its parameter list. There should be one space between the ) (right parenthesis) and the { (left curly brace) that begins the statement body. The body itself has indented four spaces. The } (right curly brace) is aligned with the line containing the beginning of the declaration of the function.
+
+````
+function outer(c, d) {
+    var e = c * d;
+
+    function inner(a, b) {
+        return (e * a) + b;
+    }
+
+    return inner(0, 1);
+}
+````
+
+## Names
+
+Names should be formed from the 26 uppers and lower case letters (A .. Z, a .. z), the 10 digits (0 .. 9), and _ (underbar). Avoid the use of international characters because they may not read well or be understood everywhere. Do not use $ (dollar sign) or \ (backslash) in names.
+
+Do not use _ (underbar) as the first character of a name. It is sometimes used to indicate privacy, but it does not actually provide privacy. If privacy is important, use the forms that provide private members. Avoid conventions that demonstrate a lack of competence.
+
+Most variables and functions should start with a lower case letter.
+
+Constructor functions that must be used with the new prefix should start with a capital letter. JavaScript issues neither a compile-time warning nor a run-time warning if a required new is omitted. Bad things can happen if new is not used, so the capitalization convention is the only defense we have.
+
+## Statements
+### Simple Statements
+Each line should contain at most one statement. Put a ; (semicolon) at the end of every simple statement. 
+
+### Compound Statements
+Compound statements are statements that contain lists of statements enclosed in { } (curly braces).
+
+### return Statement
+A return statement with a value should not use ( ) (parentheses) around the value. The return value expression must start on the same line as the return keyword in order to avoid semicolon insertion.
+
+### if Statement
+The if class of statements should have the following form:
+``````
+if (condition) {
+    statements
+}
+
+if (condition) {
+    statements
+} else {
+    statements
+}
+
+if (condition) {
+    statements
+} else if (condition) {
+    statements
+} else {
+    statements
+}
+``````
+### for Statement
+A the class of statements should have the following form:
+
+````
+for (initialization; condition; update) {
+    statements
+}
+
+for (variable in object) {
+    if (filter) {
+        statements
+    } 
+}
+````
+
+## Whitespace
+Blank lines improve readability by setting off sections of code that are logically related.
+
+Blank spaces should be used in the following circumstances:
+
+A keyword followed by ( (left parenthesis) should be separated by a space.
+
+`while (true) {`
+
+## {} and []
+Use {} instead of new Object(). Use [] instead of new Array().
+
+## Assignment Expressions
+Avoid doing assignments in the condition part of if and while statements.
+
+Is
+
+`if (a = b) {`
+
+a correct statement? Or was
+
+`if (a == b) {`
+
+## === and !== Operators.
+It is almost always better to use the === and !== operators. The == and != operators do type coercion. In particular, do not use == to compare against falsy values.
