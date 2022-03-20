@@ -1,10 +1,10 @@
                                                              **  1. Introduction**
 
-**1.1	Purpose:**
+### **1.1	Purpose:**
 
 This is a proposal for the development of an e-commerce website where users can buy their daily necessary products. Products are arranged category-wise. So, users can see their product’s pictures and buy products having their own profile by being registered. They can add favorite products to their wish list. This document contains high requirements, product vision and user stories, phase-wise development outline, and expectations.
 
-**1.2	Intended Audience:**
+### **1.2	Intended Audience:**
 
 •	Visitor
 
@@ -14,7 +14,7 @@ This is a proposal for the development of an e-commerce website where users can 
 
 •	Developers
 
-**1.3	Intended Use:**
+### **1.3	Intended Use:**
 
 An e-commerce website is a virtual store where people may come in, choose their favorite items, and become customers by purchasing them. Intended uses of e-commerce websites are:
 
@@ -27,7 +27,7 @@ An e-commerce website is a virtual store where people may come in, choose their 
 
 •	Brand Building: Sharing our own story, creating a bond with each customer, upgrading our services can build our brand.
 
-**1.4	Product Scope:**
+### **1.4	Product Scope:**
 
 •	Secure registration and profile management facilities for customers.
 
@@ -47,7 +47,7 @@ An e-commerce website is a virtual store where people may come in, choose their 
 
 •	Adequate payment mechanism and gateway for all popular credit cards and other relevant payment options, as available from time to time.
 
-**1.5	Risk Definitions:**
+### **1.5	Risk Definitions:**
 
 No one can buy products during site crash or maintenance time. Another significant risk while developing an e-commerce site is the protection of our intellectual property. IP is a legal term and mostly includes our logos, taglines, content, and other copyright-related stuff. Any violation of these can cost us massive amounts of money.
 
@@ -55,25 +55,25 @@ No one can buy products during site crash or maintenance time. Another significa
 
 The project is to develop a custom website where products can be sold online. This project should be user-friendly, quick to learn, and reliable software. It should run on both UNIX and Windows-based platforms.
 
-**2.1	User Classes and Characteristics:**
+### **2.1	User Classes and Characteristics:**
 
 •	The user should be familiar with the shopping mall-related terminology like shopping cart/Checking out/Transaction etc.
 
 •	The user should be familiar with the Internet.
 
-**2.2	User Needs:**
+### **2.2	User Needs:**
 
 The main purpose of this project is to reduce manual work. A Customer can browse through the shops and choose products to place in a virtual shopping cart. The shopping cart details can be viewed and items can be removed from the cart. To proceed with the purchase, the customer is prompted to log in. Also, the customer can modify personal profile information (such as phone number and shipping address) stored by the application. The customer can also view the status of any previous orders, and cancel any order that has not been shipped yet.
 
-**2.3	Operating Environment:**
+### **2.3	Operating Environment:**
 
 The product will be operating in a windows environment. The system is a website and shall operate in all famous browsers, for a model we are talking Microsoft Internet Explorer, Google Chrome, and Mozilla Firefox. Also, it will be compatible with IE 6.0. Most of the features will be compatible with the Mozilla Firefox and Opera 7.0 or higher version. The only requirement to use this online product would be an internet connection. The hardware configuration includes Hard Disk: 40GB, Monitor: 15-inch Color monitor, Keyboard: 122 keys. The basic input devices required are keyboard, mouse, and output devices are monitor, etc.
 
-**2.4	Constraints:**
+### **2.4	Constraints:**
 
 An online store is a virtual store on the Internet where customers can browse the catalog and select products of interest. The selected items may be collected in a shopping cart. At checkout time, the items in the shopping cart will be presented as an order. At that time, more information will be needed to complete the transaction. Usually, the customer will be asked to fill or select a billing address, a shipping address, a shipping option, and payment information such as a credit card number. An e-mail notification is sent to the customer as soon as the order is placed.
 
-**2.5	Assumptions:**
+### **2.5	Assumptions:**
 
 The assumptions are:-
 
@@ -93,9 +93,9 @@ The assumptions are:-
 
                                                               **3. Requirements**
 
-**3.1	Functional Requirements:**
+### **3.1	Functional Requirements:**
 
-**User Story:**
+### **User Story:**
 
 1.	As a user, I need to authenticate myself so that I can see my account details, buy items and check past orders.
 2.	As a user, I want to see product pictures so that I can confirm the product which I want. 
@@ -319,17 +319,17 @@ C. Won't be able to delete
 
 •	MySQL server
 
-**3.2	Non Functional Requirements:**
+### **3.2	Non Functional Requirements:**
 
-**Performance Requirements: **
+### **Performance Requirements: **
 
 There is no performance requirement in this system because the server request and response is depended on the end-user internet connection.
 
-**Safety Requirements:**
+### **Safety Requirements:**
 
 The database may get crushed at any certain time due to a virus or operating system failure. Therefore it is required to take the database backup so that the database is not lost. Proper UPS/ Inverter facility should be there in case of power supply failure.
 
-**Security Requirements:**
+### **Security Requirements:**
 
 1.	The system will use a secured database. 
 2.	Normal users can just read information but they cannot edit or modify anything except their personal and some other information. 
