@@ -6,13 +6,13 @@ Start Time: 11.00am
 
 End Time: 1.10pm
 
-Decisions
+# Decisions
 
 HTML,CSS,JAVASCRIPT,JQUERY Language is selected for the Frontend.
 
 PHP is selected as a Backend.
 
-Actions
+# Actions
 
 Research about at least two coding standards.
 
