@@ -321,7 +321,7 @@ C. Won't be able to delete
 
 ### **3.2	Non Functional Requirements:**
 
-### **Performance Requirements: **
+### Performance Requirements:
 
 There is no performance requirement in this system because the server request and response is depended on the end-user internet connection.
 
