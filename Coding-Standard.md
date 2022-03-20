@@ -1,4 +1,4 @@
-Coding Standards: (HTML, JAVASCRIPT, JQUERY, CSS, PHP)
+Coding Standards: (HTML, JAVASCRIPT, jQuery, CSS, PHP)
 
 # HTML Coding Standards
 ## Write valid HTML
@@ -375,11 +375,11 @@ Attributes must have one more indentation than the selector.
 # PHP - Coding Standard
 ### Indenting and Line Length − 
 
-Use an indent of 4 spaces and don't use any tab because different computers use different setting for tab. It is recommended to keep lines at approximately 75-85 characters long for better code readability.
+Use an indent of 4 spaces and don't use any tab because different computers use different settings for tabs. It is recommended to keep lines at approximately 75-85 characters long for better code readability.
 
 ### Control Structures −
 
-These include if, for, while switch, etc. Control statements should have one space between the control keyword and opening parenthesis, to distinguish them from function calls. You are strongly encouraged to always use curly braces even in situations where they are technically optional.
+These include if, for, while, switch, etc. Control statements should have one space between the control keyword and the opening parenthesis, to distinguish them from function calls. You are strongly encouraged to always use curly braces even in situations where they are technically optional.
 
 Examples
 
@@ -446,3 +446,65 @@ There should be only one statement per line unless the statements are very close
 ## Short Methods or Functions
 
 Methods should limit themselves to a single page of code.
+
+# jQuery coding Standards
+
+Use a CDN to include jQuery on your page. 
+````
+<script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+<script>window.jQuery || document.write('<script src="js/jquery-2.1.4.min.js" type="text/javascript"><\/script>')</script>
+
+<!-- the Second line is for backup of the first one -->
+
+````
+Not load multiple jQuery versions.
+
+### jQuery Variables
+Always cache jQuery selector returned objects in variables for reuse.
+
+`jQuery("#id").css("color","green").attr("title,..); [chaining]`
+
+### jQuery Selectors
+Use ID selector
+````
+jQuery("#instruction div.another").css("background-color","grey");  // used querySelectorAll() method of JS
+jQuery("#instruction").find("div.another").css("background-color","grey"); // getElementById(). the getelementbytagnames(). fast.
+````
+
+Don't Act on the Empty element.
+````
+var $mySelection = $("#nosuchthing");
+  if ($mySelection.length) {
+      $mySelection.slideUp();
+  }
+````
+
+### Event Delegation
+Attach the same event to multiple elements.
+
+````
+
+var list = $("#longlist");
+  list.on("mouseenter", "li", function(){
+    $(this).text("Click me!");
+  });
+  
+  list.on("click", "li", function() {
+    $(this).text("Why did you click me?!");
+  });
+````
+
+Not use anonymous functions to attach events.
+````
+ function myLinkClickHandler(){...}
+    $("#myLink").on("click", myLinkClickHandler);
+````
+
+### Use Object literals for parameters.
+````
+$myLink.attr({
+    href: "#",
+    title: "my link",
+    rel: "external"
+}); 
+````
