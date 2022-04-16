@@ -1,4 +1,4 @@
-Coding Standards: (HTML, JAVASCRIPT, jQuery, CSS, PHP)
+Coding Standards: (HTML, JAVASCRIPT, jQuery, CSS, PHP,Laravel)
 
 # HTML Coding Standards
 ## Write valid HTML
@@ -508,3 +508,318 @@ $myLink.attr({
     rel: "external"
 }); 
 ````
+# Laravel & PHP Style
+### Class defaults
+By default, we don't use it `final`. For our open source stuff, we assume that all our users know they are responsible for writing tests for any overwritten behavior.
+
+### Void return types
+If a method return nothing, it should be indicated with `void`. This makes it more clear to the users of your code what your intention was when writing it.
+
+### Typed properties
+Don't use a docblock.
+`class Foo
+{
+    public string $bar;
+}
+`
+
+### Docblocks
+Don't use docblocks for methods that can be fully type hinted (unless need a description).
+
+Only add a description when it provides more context than the method signature itself. Use full sentences for descriptions, including a period at the end.
+
+`class Url
+{
+    public static function fromString(string $url): Url
+    {
+        // ...
+    }
+}`
+Always use fully qualified class names in docblocks.
+`/**
+ * @param string $url
+ *
+ * @return \Spatie\Url\Url
+ */
+`
+Docblocks for class variables are required, as there's currently no other way to typehint these.
+`class Foo
+{
+    /** @var \Spatie\Url\Url */
+    private $url;
+
+    /** @var string */
+    private $name;
+}`
+When possible, docblocks should be written on one line.
+`
+/** @var string */
+/** @test */
+`
+If a variable has multiple types, the most common occurring type should be first.
+`/** @var \Spatie\Goo\Bar|null */`
+
+### Strings
+When possible prefer string interpolation above `sprintf` and the `.` operator.
+`$greeting = "Hi, I am {$name}.";`
+
+### Ternary operators
+Every portion of a ternary expression should be on its own line unless it's a really short expression.
+`$result = $object instanceof Model
+    ? $object->name
+    : 'A default value';
+
+$name = $isFoo ? 'foo' : 'bar';`
+
+### If statements
+## Bracket position
+Always use curly brackets.
+`if ($condition) {
+   ...
+}`
+
+### Happy path
+Generally a function should have its unhappy path first and its happy path last. In most cases this will cause the happy path being in an unindented part of the function which makes it more readable.
+
+`if (! $goodCondition) {
+  throw new Exception;
+}
+`
+
+### Avoid else
+In general, `else` should be avoided because it makes code less readable. In most cases it can be refactored using early returns. This will also cause the happy path to go last, which is desirable.
+`if (! $conditionBA) {
+   // conditionB A failed
+   
+   return;
+}
+
+if (! $conditionB) {
+   // conditionB A passed, B failed
+   
+   return;
+}
+
+// condition A and B passed`
+
+### Compound ifs
+In general, separate `if` statements should be preferred over a compound condition. This makes debugging code easier.
+
+`if (! $conditionA) {
+   return;
+}
+
+if (! $conditionB) {
+   return;
+}
+
+if (! $conditionC) {
+   return;
+}`
+
+
+### Comments
+Comments should be avoided as much as possible by writing expressive code. If you do need to use a comment, format it like this:
+`// There should be a space before a single line comment.
+
+/*
+ * If you need to explain a lot you can use a comment block. Notice the
+ * single * on the first line. Comment blocks don't need to be three
+ * lines long or three characters shorter than the previous line.
+ */`
+
+### Whitespace
+Statements should have to breathe. In general always add blank lines between statements, unless they're a sequence of single-line equivalent operations. This isn't something enforceable, it's a matter of what looks best in its context.
+
+`public function getPage($url)
+{
+    $page = $this->pages()->where('slug', $url)->first();
+
+    if (! $page) {
+        return null;
+    }
+
+    if ($page['private'] && ! Auth::check()) {
+        return null;
+    }
+
+    return $page;
+}`
+Don't add any extra empty lines between `{}` brackets.
+`if ($foo) {
+    $this->foo = $foo;
+}`
+### Configuration
+Configuration files must use kebab-case.
+`config/
+  pdf-generator.php
+`
+Configuration keys must use snake_case.
+`// config/pdf-generator.php
+return [
+    'chrome_path' => env('CHROME_PATH'),
+];`
+Avoid using the `env` helper outside of configuration files. Create a configuration value from the `env `variable like above.
+
+### Artisan commands
+
+The names given to artisan commands should all be kebab-cased.
+`php artisan delete-old-records`
+
+A command should always give some feedback on what the result is. Minimally you should let the handle method spit out a comment at the end indicating that all went well.
+
+`// in a Command
+public function handle()
+{
+    // do some work
+
+    $this->comment('All ok!');
+}`
+
+If possible use a descriptive success message eg. `Old records deleted`.
+
+### Routing
+Public-facing urls must use kebab-case.
+`https://spatie.be/open-source
+https://spatie.be/jobs/front-end-developer`
+
+Route names must use camelCase.
+
+`Route::get('open-source', 'OpenSourceController@index')->name('openSource');`
+
+`<a href="{{ route('openSource') }}">
+    Open Source
+</a>`
+
+All routes have an http verb, that's why we like to put the verb first when defining a route. It makes a group of routes very readable. Any other route options should come after it.
+
+`//all http verbs come first
+Route::get('/', 'HomeController@index')->name('home');
+Route::get('open-source', 'OpenSourceController@index')->name('openSource');`
+
+Route parameters should use camelCase.
+`Route::get('news/{newsItem}', 'NewsItemsController@index');`
+
+A route url should not start with / unless the url would be an empty string.
+
+`Route::get('/', 'HomeController@index');
+Route::get('open-source', 'OpenSourceController@index');
+`
+
+### Controllers
+Controllers that control a resource must use the plural resource name.
+
+`class PostsController
+{
+    // ...
+}`
+
+Try to keep controllers simple and stick to the default CRUD keywords(`index, create, store, show, edit, update, destroy`).Extract a new controller if you need other actions.
+
+### Views
+View files must use camelCase.
+`resources/
+  views/
+    openSource.blade.php`
+
+`class OpenSourceController
+{
+    public function index() {
+        return view('openSource');
+    }
+}`
+
+### Validation
+When using multiple rules for one field in a form request, avoid using `|`, always use array notation. Using an array notation will make it easier to apply custom rule classes to a field.
+
+`public function rules()
+{
+    return [
+        'email' => ['required', 'email'],
+    ];
+}`
+
+All custom validation rules must use snake_case:
+
+`Validator::extend('organisation_type', function ($attribute, $value) {
+    return OrganisationType::isValid($value);
+});`
+
+### Blade Templates
+Indent using four spaces.
+
+`<a href="/open-source">
+    Open Source
+</a>`
+
+Don't add spaces after control structures.
+`@if($condition)
+    Something
+@endif`
+
+### Authorization
+
+Policies must use camelCase.
+`Gate::define('editPost', function ($user, $post) {
+    return $user->id == $post->user_id;
+});`
+
+
+`@can('editPost', $post)
+    <a href="{{ route('posts.edit', $post) }}">
+        Edit
+    </a>
+@endcan`
+
+
+Try to name abilities using default CRUD words. One exception: replace `show` with `view`. A server shows a resource, a user views it.
+
+
+### Translations
+
+ranslations must be rendered with the` __ `function. We prefer using this over `@lang` in Blade views because `__` can be used in both Blade views and regular PHP code. Here's an example:
+
+`<h2>{{ __('newsletter.form.title') }}</h2>
+
+{!! __('newsletter.form.description') !!}`
+
+### Naming Classes
+Naming things is often seen as one of the harder things in programming. That's why we've established some high level guidelines for naming classes.
+
+### Controllers
+Generally controllers are named by the plural form of their corresponding resource and a Controller suffix. This is to avoid naming collisions with models that are often equally named.
+
+e.g. `UsersController` or `EventDaysController`
+
+When writing non-resourceful controllers you might come across invokable controllers that perform a single action. These can be named by the action they perform again suffixed by `Controller`.
+
+e.g. `PerformCleanupController`
+
+Resources (and transformers)
+Both Eloquent resources and Fractal transformers are plural resources suffixed with `Resource` or `Transformer `accordingly. This is to avoid naming collisions with models.
+
+### Jobs
+A job's name should describe its action.
+
+E.g. `CreateUser` or `PerformDatabaseCleanup`
+
+### Events
+Events will often be fired before or after the actual event. This should be very clear by the tense used in their name.
+
+E.g. `ApprovingLoan` before the action is completed and `LoanApproved` after the action is completed.
+
+### Listeners
+Listeners will perform an action based on an incoming event. Their name should reflect that action with a `Listener `suffix. This might seem strange at first but will avoid naming collisions with jobs.
+
+E.g. `SendInvitationMailListener`
+
+### Commands
+To avoid naming collisions we'll suffix commands with `Command`, so they are easiliy distinguisable from jobs.
+
+e.g. `PublishScheduledPostsCommand`
+
+### Mailables
+Again to avoid naming collisions we'll suffix mailables with `Mail`, as they're often used to convey an event, action or question.
+
+e.g. `AccountActivatedMail` or `NewEventMail`
+
